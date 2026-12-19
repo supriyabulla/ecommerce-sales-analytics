@@ -1,0 +1,13 @@
+step,rule,rows_affected,action
+RAW ROWS,rows in the downloaded file,541909,
+CLEAN ROWS,rows in online_retail_clean.csv,522139,
+StockCode case/spaces,"4,070 distinct codes -> 3,958",1977,standardised
+Exact duplicates,all 8 columns identical to an earlier row,5268,removed
+Cancellations,InvoiceNo starts with 'C',9251,set aside
+Non-positive quantity,Quantity <= 0 on a non-cancelled invoice,1336,set aside
+Non-positive price,UnitPrice <= 0,1176,set aside
+Non-product stock codes,"postage, fees, manual & bank entries",2310,set aside
+Sales reversed in 1 hour,sale line,429,set aside
+Matching cancellations,cancellation line of those sales,429,set aside
+Missing descriptions,filled from StockCode mode (0 still blank),0,filled
+Missing CustomerID,"kept, flagged with HasCustomerID=False",131418,kept (flagged)

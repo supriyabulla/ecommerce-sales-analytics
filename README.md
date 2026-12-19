@@ -113,8 +113,8 @@ Translate analytical findings into actionable recommendations to support busines
 ecommerce-sales-analytics/
 │
 ├── data/
-│   ├── raw/
-│   └── processed/
+│   ├── raw/                      # Online Retail.xlsx (not committed)
+│   └── processed/                # cleaned CSVs and RFM table (generated, not committed)
 │
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
@@ -122,7 +122,18 @@ ecommerce-sales-analytics/
 │   ├── 03_exploratory_data_analysis.ipynb
 │   └── 04_customer_segmentation.ipynb
 │
+├── sql/
+│   └── analysis_queries.sql      # MySQL schema, data load and analysis queries
+│
+├── dashboard/
+│   └── README.md                 # Power BI build specification (.pbix goes here)
+│
 ├── reports/
+│   ├── figures/                  # charts produced by the notebooks
+│   ├── phase1_column_profile.csv
+│   ├── phase2_cleaning_log.csv
+│   ├── phase3_*.csv              # KPI, product, country and monthly tables
+│   ├── rfm_segment_summary.csv
 │   └── business_insights.md
 │
 ├── requirements.txt
@@ -130,7 +141,7 @@ ecommerce-sales-analytics/
 └── README.md
 ```
 
-*Note: The structure will be updated as additional project components are developed.*
+*Note: `data/` contents are generated locally by the notebooks and are listed in `.gitignore`.*
 
 ## ⚙️ Installation & Setup
 
@@ -183,7 +194,31 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Download the dataset from the UCI repository and place it in the appropriate local data directory.
+### Step 6: Get the Dataset
+
+Either run `01_data_understanding.ipynb`, which downloads the UCI zip into `data/raw/` automatically, or download it yourself from the UCI repository and place `Online Retail.xlsx` in `data/raw/`.
+
+### Step 7: Run the Notebooks in Order
+
+| Order | Notebook | Produces |
+| --- | --- | --- |
+| 1 | `01_data_understanding.ipynb` | Raw data profile (`reports/phase1_column_profile.csv`) |
+| 2 | `02_data_cleaning.ipynb` | `data/processed/online_retail_clean.csv`, cleaning log |
+| 3 | `03_exploratory_data_analysis.ipynb` | KPI tables and charts in `reports/` |
+| 4 | `04_customer_segmentation.ipynb` | `data/processed/rfm_segments.csv`, segment summary |
+
+Then open `sql/analysis_queries.sql` in MySQL Workbench (update the two file paths in the load section) and follow `dashboard/README.md` to build the Power BI report.
+
+## 💡 Key Findings
+
+Full detail and recommendations: [`reports/business_insights.md`](reports/business_insights.md).
+
+- Total revenue of about **£9.97M** from 19,720 orders and 4,333 known customers.
+- **September–November produced 41%** of January–November revenue.
+- **833 products (22% of the catalogue)** generate 80% of revenue.
+- The **top 10% of customers generate 60%** of known-customer revenue; 35% of customers bought only once.
+- The UK accounts for **85%** of revenue; several export markets depend on only a handful of buyers.
+- RFM shows **Champions are 26% of customers but 68% of revenue**; a group of high-value customers ("Can't Lose Them") has gone quiet and is the best win-back target.
 
 ## 📊 Expected Outcomes
 
