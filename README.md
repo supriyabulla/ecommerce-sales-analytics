@@ -230,22 +230,22 @@ The Power BI report has four pages. The full file is in [`dashboard/ecommerce_sa
 ### 1. Executive Sales Overview
 Headline KPIs (revenue, orders, average order value, customers), a daily revenue trend, and country and date filters. December 2011 is a partial month.
 
-![Executive Sales Overview](dashboard/screenshots/01_executive_sales_overview.jpg)
+![Executive Sales Overview](dashboard/screenshots/01_executive_sales_overview.jpeg)
 
 ### 2. Product Performance
 Top products by revenue and by units sold, plus a product-level table.
 
-![Product Performance](dashboard/screenshots/02_product_performance.jpg)
+![Product Performance](dashboard/screenshots/02_product_performance.jpeg)
 
 ### 3. Customer Intelligence
 RFM segments plotted by order frequency and spend, a customer table, and the one-time customer rate (35%).
 
-![Customer Intelligence](dashboard/screenshots/03_customer_intelligence.jpg)
+![Customer Intelligence](dashboard/screenshots/03_customer_intelligence.jpeg)
 
 ### 4. Sales Trends & Country Analysis
 Revenue by country, revenue by weekday, and orders by hour of day.
 
-![Sales Trends and Country Analysis](dashboard/screenshots/04_sales_trends_country_analysis.jpg)
+![Sales Trends and Country Analysis](dashboard/screenshots/04_sales_trends_country_analysis.jpeg)
 
 ## 📊 Expected Outcomes
 
