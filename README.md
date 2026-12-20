@@ -113,8 +113,8 @@ Translate analytical findings into actionable recommendations to support busines
 ecommerce-sales-analytics/
 │
 ├── data/
-│   ├── raw/                      # Online Retail.xlsx (not committed)
-│   └── processed/                # cleaned CSVs and RFM table (generated, not committed)
+│   ├── raw/                      # Online Retail.xlsx 
+│   └── processed/                # cleaned CSVs and RFM table 
 │
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
