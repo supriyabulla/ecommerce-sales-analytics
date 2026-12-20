@@ -126,7 +126,10 @@ ecommerce-sales-analytics/
 │   └── analysis_queries.sql      # MySQL schema, data load and analysis queries
 │
 ├── dashboard/
-│   └── README.md                 # Power BI build specification (.pbix goes here)
+│   ├── README.md                 # Power BI build specification
+│   ├── ecommerce_sales_dashboard.pbix
+│   ├── ecommerce_sales_dashboard.pdf
+│   └── screenshots/              # dashboard page previews used in this README
 │
 ├── reports/
 │   ├── figures/                  # charts produced by the notebooks
@@ -220,6 +223,30 @@ Full detail and recommendations: [`reports/business_insights.md`](reports/busine
 - The UK accounts for **85%** of revenue; several export markets depend on only a handful of buyers.
 - RFM shows **Champions are 26% of customers but 68% of revenue**; a group of high-value customers ("Can't Lose Them") has gone quiet and is the best win-back target.
 
+## 📈 Dashboard Preview
+
+The Power BI report has four pages. The full file is in [`dashboard/ecommerce_sales_dashboard.pbix`](dashboard/ecommerce_sales_dashboard.pbix), and a PDF export is in [`dashboard/ecommerce_sales_dashboard.pdf`](dashboard/ecommerce_sales_dashboard.pdf). Build details are in [`dashboard/README.md`](dashboard/README.md).
+
+### 1. Executive Sales Overview
+Headline KPIs (revenue, orders, average order value, customers), a daily revenue trend, and country and date filters. December 2011 is a partial month.
+
+![Executive Sales Overview](dashboard/screenshots/01_executive_sales_overview.jpg)
+
+### 2. Product Performance
+Top products by revenue and by units sold, plus a product-level table.
+
+![Product Performance](dashboard/screenshots/02_product_performance.jpg)
+
+### 3. Customer Intelligence
+RFM segments plotted by order frequency and spend, a customer table, and the one-time customer rate (35%).
+
+![Customer Intelligence](dashboard/screenshots/03_customer_intelligence.jpg)
+
+### 4. Sales Trends & Country Analysis
+Revenue by country, revenue by weekday, and orders by hour of day.
+
+![Sales Trends and Country Analysis](dashboard/screenshots/04_sales_trends_country_analysis.jpg)
+
 ## 📊 Expected Outcomes
 
 - A cleaned and structured retail transaction dataset.
@@ -248,4 +275,3 @@ GitHub: https://github.com/supriyabulla
 ---
 
 ⭐ If you find this project interesting, feel free to explore the repository and share your feedback.
-
